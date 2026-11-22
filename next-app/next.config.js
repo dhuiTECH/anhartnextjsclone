@@ -215,6 +215,12 @@ const nextConfig = {
       // to avoid conflicts and redirect loops
       // Note: /merritt to /Merritt redirect is handled in middleware.ts
       // to ensure case-sensitive matching and prevent redirect loops
+      // /admin is the entry point: the dashboard sends signed-out visitors to /admin/login
+      {
+        source: '/admin',
+        destination: '/admin/dashboard',
+        permanent: false,
+      },
       {
         source: '/partners',
         destination: '/partner',

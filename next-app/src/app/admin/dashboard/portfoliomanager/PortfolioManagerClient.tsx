@@ -248,6 +248,8 @@ export default function PortfolioManagerClient({ user }: PortfolioManagerClientP
         openOnClick: false,
         HTMLAttributes: {
           class: 'text-indigo-600 hover:text-indigo-800 underline',
+          target: '_blank',
+          rel: 'noopener noreferrer',
         },
       }),
       Image.configure({

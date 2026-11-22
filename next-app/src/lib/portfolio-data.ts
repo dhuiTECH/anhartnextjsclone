@@ -18,7 +18,6 @@ export interface PortfolioProjectRow {
   slug: string | null;
   location: string;
   year: string | null;
-  completion_date: string | null;
   units: number | null;
   status: 'completed' | 'in-progress' | 'in-planning';
   type: string | null;
@@ -31,13 +30,16 @@ export interface PortfolioProjectRow {
   updated_at: string;
 }
 
-/** Columns needed for listings / cards (keeps payload small). */
+/** Columns needed for listings / cards (keeps payload small).
+ *  Must match actual public.portfolio columns — selecting a missing
+ *  column (e.g. completion_date) makes PostgREST fail and returns [].
+ */
 export const PORTFOLIO_LIST_SELECT =
-  'id, title, slug, location, year, completion_date, units, status, type, brief_description, highlights, image_url, display_order, created_at, updated_at';
+  'id, title, slug, location, year, units, status, type, brief_description, highlights, image_url, display_order, created_at, updated_at';
 
 /** Columns needed for a full project page. */
 export const PORTFOLIO_DETAIL_SELECT =
-  'id, title, slug, location, year, completion_date, units, status, type, brief_description, comprehensive_details, highlights, image_url, display_order, created_at, updated_at';
+  'id, title, slug, location, year, units, status, type, brief_description, comprehensive_details, highlights, image_url, display_order, created_at, updated_at';
 
 /**
  * Normalizes highlights to always be an array of strings
@@ -95,7 +97,6 @@ function convertRowToProjectData(row: PortfolioProjectRow): ProjectData {
     slug: row.slug || undefined,
     location: row.location,
     year: row.year || undefined,
-    completion_date: row.completion_date || undefined,
     units: row.units || undefined,
     status: row.status,
     type: row.type || undefined,

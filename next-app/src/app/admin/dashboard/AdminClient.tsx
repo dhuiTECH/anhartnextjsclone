@@ -134,7 +134,13 @@ export default function AdminClient({ user }: { user: any }) {
       StarterKit.configure({
         codeBlock: false, // Disable default code block to use CodeBlockLowlight instead
       }),
-      Link,
+      Link.configure({
+        openOnClick: false,
+        HTMLAttributes: {
+          target: "_blank",
+          rel: "noopener noreferrer",
+        },
+      }),
       Image,
       CodeBlockLowlight.configure({
         lowlight,
@@ -559,7 +565,16 @@ export default function AdminClient({ user }: { user: any }) {
     // Admin access is protected by authentication, so no additional CAPTCHA is needed
     
     // Get HTML content from the rich text editor
-    const content = editor.getHTML();
+    // Strip leftover "nofollow" so guest-post / SEO backlinks stay followable
+    const content = editor
+      .getHTML()
+      .replace(/\srel="([^"]*)"/gi, (_match, rel: string) => {
+        const cleaned = rel
+          .split(/\s+/)
+          .filter((token: string) => token && token.toLowerCase() !== "nofollow")
+          .join(" ");
+        return cleaned ? ` rel="${cleaned}"` : "";
+      });
     
     // Check character limit (50000 characters - raised from 8000 due to CSS content-visibility optimizations)
     // The blog renderer now uses content-visibility: auto to progressively render content,

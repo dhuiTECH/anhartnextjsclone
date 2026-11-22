@@ -13,7 +13,7 @@ interface HtmlRendererProps {
  * 
  * Usage in content:
  * - Images: <img src="https://..." alt="description" class="rounded-lg max-w-full h-auto">
- * - Links: <a href="https://..." target="_blank" rel="noopener noreferrer nofollow">link text</a>
+ * - Links: <a href="https://..." target="_blank" rel="noopener noreferrer">link text</a>
  * - Lists: <ul><li>item</li></ul> or <ol><li>item</li></ol>
  * - Paragraphs: <p>content</p>
  */
