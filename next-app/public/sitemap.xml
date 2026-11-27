@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  
+  <!-- Main Pages Sitemap -->
+  <sitemap>
+    <loc>https://anhart.ca/sitemap-main.xml</loc>
+    <lastmod>2025-11-21</lastmod>
+  </sitemap>
+  
+  <!-- Blog Posts Sitemap (Dynamic - Auto-generated from database) -->
+  <sitemap>
+    <loc>https://anhart.ca/sitemap-blog.xml</loc>
+    <lastmod>2025-11-21</lastmod>
+  </sitemap>
+  
+</sitemapindex>
