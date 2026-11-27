@@ -248,8 +248,6 @@ export default function PortfolioManagerClient({ user }: PortfolioManagerClientP
         openOnClick: false,
         HTMLAttributes: {
           class: 'text-indigo-600 hover:text-indigo-800 underline',
-          target: '_blank',
-          rel: 'noopener noreferrer',
         },
       }),
       Image.configure({
@@ -439,13 +437,10 @@ export default function PortfolioManagerClient({ user }: PortfolioManagerClientP
         const fileName = `portfolio-${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
         const filePath = `portfolio/${fileName}`;
 
-        // Upload to Supabase storage (long browser cache to cut repeat egress)
+        // Upload to Supabase storage
         const { data, error } = await supabase.storage
           .from("portfolio-images")
-          .upload(filePath, file, {
-            cacheControl: "31536000",
-            upsert: false,
-          });
+          .upload(filePath, file);
 
         if (error) {
           console.error("Upload error:", error);
@@ -519,13 +514,10 @@ export default function PortfolioManagerClient({ user }: PortfolioManagerClientP
         setUploadProgress((prev) => Math.min(prev + 10, 90));
       }, 100);
 
-      // Upload to Supabase storage (long browser cache to cut repeat egress)
+      // Upload to Supabase storage
       const { data, error } = await supabase.storage
         .from("portfolio-images")
-        .upload(filePath, file, {
-          cacheControl: "31536000",
-          upsert: false,
-        });
+        .upload(filePath, file);
 
       clearInterval(progressInterval);
 

@@ -109,10 +109,7 @@ const BlogAdmin = () => {
 
       const { error: uploadError } = await supabase.storage
         .from("blog-images")
-        .upload(filePath, file, {
-          cacheControl: "31536000",
-          upsert: false,
-        });
+        .upload(filePath, file);
 
       if (uploadError) throw uploadError;
 

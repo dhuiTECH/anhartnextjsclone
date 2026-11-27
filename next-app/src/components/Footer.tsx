@@ -126,6 +126,9 @@ export const Footer = () => {
                         <a href={`tel:${CONTACT_INFO.phone.replace(/[^\d]/g, '')}`} className="block text-sm leading-6 text-background/80 hover:text-background transition-colors duration-200 pl-[6px] pr-[1px] -ml-1 focus:outline-none focus:ring-2 focus:ring-background/50 focus:ring-opacity-50 rounded">
                           {CONTACT_INFO.phone}
                         </a>
+                        <a href={`tel:+${CONTACT_INFO.tollFreePhone.replace(/[^\d]/g, '')}`} aria-label={`Call Anhart toll-free at ${CONTACT_INFO.tollFreePhone}`} className="block text-sm leading-6 text-background/80 hover:text-background transition-colors duration-200 pl-[6px] pr-[1px] -ml-1 focus:outline-none focus:ring-2 focus:ring-background/50 focus:ring-opacity-50 rounded">
+                          Toll-free: {CONTACT_INFO.tollFreePhone}
+                        </a>
                       </div>
                       <div className="pl-[2px]">
                         <h4 className="text-sm font-semibold text-background mb-2">Email</h4>
@@ -221,6 +224,9 @@ export const Footer = () => {
                     <a href={`tel:${CONTACT_INFO.phone.replace(/[^\d]/g, '')}`} className="text-sm text-background/80 hover:text-background transition-colors block">
                       {CONTACT_INFO.phone}
                     </a>
+                    <a href={`tel:+${CONTACT_INFO.tollFreePhone.replace(/[^\d]/g, '')}`} aria-label={`Call Anhart toll-free at ${CONTACT_INFO.tollFreePhone}`} className="text-sm text-background/80 hover:text-background transition-colors block">
+                      Toll-free: {CONTACT_INFO.tollFreePhone}
+                    </a>
                   </div>
                   <div>
                     <a href={`mailto:${CONTACT_INFO.email}`} className="text-sm text-background/80 hover:text-background transition-colors block">
@@ -251,9 +257,12 @@ export const Footer = () => {
             </div>
             
             {/* Essential Contact - Horizontal */}
-            <div className="flex justify-center space-x-6 text-center">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-center">
               <a href={`tel:${CONTACT_INFO.phone.replace(/[^\d]/g, '')}`} className="text-sm text-background/80 hover:text-background transition-colors">
                 {CONTACT_INFO.phone}
+              </a>
+              <a href={`tel:+${CONTACT_INFO.tollFreePhone.replace(/[^\d]/g, '')}`} aria-label={`Call Anhart toll-free at ${CONTACT_INFO.tollFreePhone}`} className="text-sm text-background/80 hover:text-background transition-colors">
+                Toll-free: {CONTACT_INFO.tollFreePhone}
               </a>
               <a href={`mailto:${CONTACT_INFO.email}`} className="text-sm text-background/80 hover:text-background transition-colors">info@anhart.ca</a>
             </div>

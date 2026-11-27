@@ -26,24 +26,13 @@ const nextConfig = {
     // Fewer sizes = fewer optimized variants = less egress (still covers common breakpoints)
     deviceSizes: [640, 750, 1080, 1200, 1920],
     imageSizes: [96, 128, 256, 384],
-    // Long TTL so optimized images stay on the app CDN instead of re-pulling Supabase Storage
-    minimumCacheTTL: 60 * 60 * 24 * 30,
+    minimumCacheTTL: 3600,
     remotePatterns: [
       {
         protocol: 'https',
         hostname: 'images.unsplash.com',
         port: '',
         pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: '*.supabase.co',
-        pathname: '/storage/v1/object/public/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'hxqbbyglhubcgfkbqltu.supabase.co',
-        pathname: '/storage/v1/object/public/**',
       },
     ],
   },
@@ -215,12 +204,6 @@ const nextConfig = {
       // to avoid conflicts and redirect loops
       // Note: /merritt to /Merritt redirect is handled in middleware.ts
       // to ensure case-sensitive matching and prevent redirect loops
-      // /admin is the entry point: the dashboard sends signed-out visitors to /admin/login
-      {
-        source: '/admin',
-        destination: '/admin/dashboard',
-        permanent: false,
-      },
       {
         source: '/partners',
         destination: '/partner',
@@ -258,27 +241,6 @@ const nextConfig = {
       },
       {
         source: '/projects/',
-        destination: '/portfolio',
-        permanent: true,
-      },
-      // Removed King's Landing project — keep old URLs from indexing/serving stale pages
-      {
-        source: '/projects/king-s-landing',
-        destination: '/portfolio',
-        permanent: true,
-      },
-      {
-        source: '/projects/kings-landing',
-        destination: '/portfolio',
-        permanent: true,
-      },
-      {
-        source: '/projects/kingslanding',
-        destination: '/portfolio',
-        permanent: true,
-      },
-      {
-        source: '/kingslanding',
         destination: '/portfolio',
         permanent: true,
       },

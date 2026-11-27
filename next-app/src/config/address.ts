@@ -44,6 +44,7 @@ export const OFFICE_ADDRESS = {
 export const CONTACT_INFO = {
   address: OFFICE_ADDRESS,
   phone: "604.529.6259",
+  tollFreePhone: "1-866-498-7143",
   email: "info@anhart.ca",
   officeHours: {
     weekdays: "Monday - Friday: 9:00 AM - 5:00 PM",

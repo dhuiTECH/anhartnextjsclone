@@ -1,0 +1,1 @@
+- [Preview hydration](preview-hydration.md) — proxied preview injects head scripts; verify hydration in the actual preview, not only clean localhost captures.

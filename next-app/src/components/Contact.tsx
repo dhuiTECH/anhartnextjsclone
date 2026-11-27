@@ -187,6 +187,16 @@ export const Contact = () => {
                       call 604-529-6259
                     </a>
                   </p>
+                  <p className="text-lg text-muted-foreground">
+                    National toll-free:{' '}
+                    <a
+                      href={`tel:+${CONTACT_INFO.tollFreePhone.replace(/[^\d]/g, "")}`}
+                      className="font-bold text-foreground hover:text-primary transition-colors"
+                      aria-label={`Call Anhart toll-free at ${CONTACT_INFO.tollFreePhone}`}
+                    >
+                      {CONTACT_INFO.tollFreePhone}
+                    </a>
+                  </p>
                 </div>
               </div>
             </ScrollAnimationWrapper>
@@ -258,11 +268,29 @@ export const Contact = () => {
                           </div>
                           <div>
                             <h4 className="font-semibold text-foreground mb-1">{info.title}</h4>
-                            {info.details.map((detail, index) => (
-                              <p key={index} className="text-muted-foreground leading-tight text-sm">
-                                {detail}
-                              </p>
-                            ))}
+                            {info.title === "Phone" ? (
+                              <div className="flex flex-col items-start gap-1 text-sm leading-tight">
+                                <a
+                                  href={`tel:${CONTACT_INFO.phone.replace(/[^\d]/g, "")}`}
+                                  className="text-muted-foreground hover:text-primary transition-colors"
+                                >
+                                  {CONTACT_INFO.phone}
+                                </a>
+                                <a
+                                  href={`tel:+${CONTACT_INFO.tollFreePhone.replace(/[^\d]/g, "")}`}
+                                  className="text-muted-foreground hover:text-primary transition-colors"
+                                  aria-label={`Call Anhart toll-free at ${CONTACT_INFO.tollFreePhone}`}
+                                >
+                                  Toll-free: {CONTACT_INFO.tollFreePhone}
+                                </a>
+                              </div>
+                            ) : (
+                              info.details.map((detail, index) => (
+                                <p key={index} className="text-muted-foreground leading-tight text-sm">
+                                  {detail}
+                                </p>
+                              ))
+                            )}
                           </div>
                         </div>
                       </CardContent>

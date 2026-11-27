@@ -15,6 +15,14 @@ const inter = Inter({
   fallback: ['system-ui', 'arial'], // Fast fallback fonts
 });
 
+// Next's App Router supports stylesheet resources; older React types omit precedence.
+// Resource matching avoids positional hydration conflicts with preview-injected scripts.
+const brandFontStylesheet: React.LinkHTMLAttributes<HTMLLinkElement> & { precedence: string } = {
+  rel: "stylesheet",
+  href: "https://fonts.googleapis.com/css2?family=Merriweather:wght@400;600;700&family=Roboto:wght@300;400;500;600;700&display=swap",
+  precedence: "fonts",
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://anhart.ca"),
   title: {
@@ -194,13 +202,12 @@ export default function RootLayout({
           fetchPriority="high"
         />
         {/* Anhart brand fonts: Roboto (body), Merriweather (headings) */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;600;700&family=Roboto:wght@300;400;500;600;700&display=swap"
-        />
+        <link {...brandFontStylesheet} />
         
-        {/* Google Tag Manager - Load early in head for optimal tracking */}
-        <script
+        {/* Defer tracking until hydration completes: GTM inserts scripts into the head. */}
+        <Script
+          id="google-tag-manager"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -212,11 +219,13 @@ export default function RootLayout({
           }}
         />
         {/* Google tag (gtag.js) — GA4 + Google Ads conversion ID */}
-        <script
-          async
+        <Script
+          strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-STLCYEZYSB"
         />
-        <script
+        <Script
+          id="google-tag-init"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -225,16 +234,6 @@ export default function RootLayout({
               gtag('config', 'G-STLCYEZYSB');
               gtag('config', 'AW-17630924755');
             `,
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              organizationJsonLd,
-              localBusinessJsonLd,
-              websiteJsonLd,
-            ]),
           }}
         />
         {/* Suppress harmless Firefox deprecation warnings from third-party scripts/extensions */}
@@ -266,6 +265,17 @@ export default function RootLayout({
         />
       </head>
       <body className={inter.className}>
+        {/* JSON-LD is valid in the body and avoids preview-injected head scripts. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([
+              organizationJsonLd,
+              localBusinessJsonLd,
+              websiteJsonLd,
+            ]),
+          }}
+        />
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe

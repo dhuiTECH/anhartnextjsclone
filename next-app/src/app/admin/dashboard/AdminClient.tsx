@@ -134,13 +134,7 @@ export default function AdminClient({ user }: { user: any }) {
       StarterKit.configure({
         codeBlock: false, // Disable default code block to use CodeBlockLowlight instead
       }),
-      Link.configure({
-        openOnClick: false,
-        HTMLAttributes: {
-          target: "_blank",
-          rel: "noopener noreferrer",
-        },
-      }),
+      Link,
       Image,
       CodeBlockLowlight.configure({
         lowlight,
@@ -357,13 +351,10 @@ export default function AdminClient({ user }: { user: any }) {
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
       const filePath = `${fileName}`;
 
-      // Upload to Supabase Storage bucket "blog-images" (1y cache-control)
+      // Upload to Supabase Storage bucket "blog-images"
       const { error: uploadError } = await supabase.storage
         .from("blog-images")
-        .upload(filePath, file, {
-          cacheControl: "31536000",
-          upsert: false,
-        });
+        .upload(filePath, file);
 
       if (uploadError) throw uploadError;
 
@@ -427,13 +418,10 @@ export default function AdminClient({ user }: { user: any }) {
       const fileName = `${Date.now()}-${Math.random().toString(36).substring(7)}.${fileExt}`;
       const filePath = `${fileName}`;
 
-      // Upload to Supabase Storage bucket "blog-images" (1y cache-control)
+      // Upload to Supabase Storage bucket "blog-images"
       const { error: uploadError } = await supabase.storage
         .from("blog-images")
-        .upload(filePath, file, {
-          cacheControl: "31536000",
-          upsert: false,
-        });
+        .upload(filePath, file);
 
       if (uploadError) throw uploadError;
 
@@ -565,16 +553,7 @@ export default function AdminClient({ user }: { user: any }) {
     // Admin access is protected by authentication, so no additional CAPTCHA is needed
     
     // Get HTML content from the rich text editor
-    // Strip leftover "nofollow" so guest-post / SEO backlinks stay followable
-    const content = editor
-      .getHTML()
-      .replace(/\srel="([^"]*)"/gi, (_match, rel: string) => {
-        const cleaned = rel
-          .split(/\s+/)
-          .filter((token: string) => token && token.toLowerCase() !== "nofollow")
-          .join(" ");
-        return cleaned ? ` rel="${cleaned}"` : "";
-      });
+    const content = editor.getHTML();
     
     // Check character limit (50000 characters - raised from 8000 due to CSS content-visibility optimizations)
     // The blog renderer now uses content-visibility: auto to progressively render content,
